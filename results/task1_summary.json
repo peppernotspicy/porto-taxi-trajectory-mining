@@ -1,0 +1,13 @@
+{
+  "n_queries": 80,
+  "top_k": 10,
+  "avg_query_ms": 5.127975344657898,
+  "top1_haus_median": 172.58092206361042,
+  "top5_haus_median": 252.1884709927769,
+  "top10_haus_median": 352.04259238692424,
+  "avg_start_err_m": 265.7130963147382,
+  "avg_end_err_m": 303.25454347836256,
+  "avg_length_ratio": 0.9644570929378922,
+  "avg_duration_ratio": 1.0262973590843796,
+  "self_retrieval_top1_hit": 1.0
+}

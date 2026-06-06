@@ -1,0 +1,109 @@
+{
+  "config": {
+    "n_sample": 60000,
+    "anomaly_ratio": 0.08,
+    "n_train": 46080,
+    "n_test": 11520,
+    "features": [
+      "max_speed_mps",
+      "p95_speed_mps",
+      "max_jump_m",
+      "sinuosity",
+      "speed_std",
+      "dir_change_count",
+      "length_per_point"
+    ]
+  },
+  "results": [
+    {
+      "method": "IsolationForest",
+      "precision": 0.8304535637149028,
+      "recall": 0.8349619978284474,
+      "f1": 0.8327016783974012,
+      "auroc": 0.9789444008556315,
+      "tp": 769,
+      "fp": 157,
+      "tn": 10442,
+      "fn": 152,
+      "fit_predict_sec": 0.4,
+      "per_type_recall": {
+        "point_jump": {
+          "n": 238,
+          "recall": 1.0
+        },
+        "high_speed": {
+          "n": 225,
+          "recall": 0.3288888888888889
+        },
+        "detour": {
+          "n": 216,
+          "recall": 0.9953703703703703
+        },
+        "end_offset": {
+          "n": 242,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "LOF",
+      "precision": 0.12133468149646107,
+      "recall": 0.13029315960912052,
+      "f1": 0.1256544502617801,
+      "auroc": 0.5485348370910372,
+      "tp": 120,
+      "fp": 869,
+      "tn": 9730,
+      "fn": 801,
+      "fit_predict_sec": 0.46,
+      "per_type_recall": {
+        "point_jump": {
+          "n": 238,
+          "recall": 0.1134453781512605
+        },
+        "high_speed": {
+          "n": 225,
+          "recall": 0.13333333333333333
+        },
+        "detour": {
+          "n": 216,
+          "recall": 0.19444444444444445
+        },
+        "end_offset": {
+          "n": 242,
+          "recall": 0.08677685950413223
+        }
+      }
+    },
+    {
+      "method": "Z-score (rule)",
+      "precision": 0.6858789625360231,
+      "recall": 0.5168295331161781,
+      "f1": 0.5894736842105263,
+      "auroc": 0.9641365998615608,
+      "tp": 476,
+      "fp": 218,
+      "tn": 10381,
+      "fn": 445,
+      "fit_predict_sec": 0.0,
+      "per_type_recall": {
+        "point_jump": {
+          "n": 238,
+          "recall": 1.0
+        },
+        "high_speed": {
+          "n": 225,
+          "recall": 0.3022222222222222
+        },
+        "detour": {
+          "n": 216,
+          "recall": 0.25925925925925924
+        },
+        "end_offset": {
+          "n": 242,
+          "recall": 0.47107438016528924
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "config": {
+    "n_sample": 60000,
+    "n_train": 46080,
+    "n_test": 11520,
+    "prefix_ratio": "random [0.2, 0.8]",
+    "features": [
+      "start_lng",
+      "start_lat",
+      "last_lng",
+      "last_lat",
+      "start_to_center_km",
+      "last_to_center_km",
+      "hour",
+      "weekday",
+      "is_weekend",
+      "hour_weekday_avg_dur",
+      "prefix_distance_m",
+      "prefix_duration_s",
+      "prefix_avg_speed",
+      "prefix_max_speed",
+      "dir_change_count"
+    ],
+    "model": "LightGBM",
+    "note": "Target = total_duration_sec. Prefix_ratio is randomized per sample in [0.2, 0.8]. hour_weekday_avg_dur is computed from train split only and reused at test time to avoid leakage."
+  },
+  "metrics": {
+    "LightGBM": {
+      "MAE_sec": 165.4704880928889,
+      "RMSE_sec": 247.28598198142976,
+      "MAPE_pct": 26.771772275473708
+    },
+    "baseline_historical": {
+      "MAE_sec": 304.7277324873013,
+      "RMSE_sec": 472.8051561093203,
+      "MAPE_pct": 61.589047740900504
+    },
+    "baseline_linear": {
+      "MAE_sec": 220.86979166666666,
+      "RMSE_sec": 307.3641722371038,
+      "MAPE_pct": 31.28655022807274
+    }
+  },
+  "improvement_vs_historical_baseline_pct": 45.7,
+  "improvement_vs_linear_baseline_pct": 25.08,
+  "fit_time_sec": 2.03
+}

@@ -1,0 +1,26 @@
+# Raw data and large local artifacts
+data/
+*.csv.gz
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Notebook scratch space
+.ipynb_checkpoints/

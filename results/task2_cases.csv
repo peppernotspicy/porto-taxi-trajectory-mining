@@ -1,0 +1,9 @@
+case,trip_id,anomaly_type,detected,anomaly_score,max_speed_mps,p95_speed_mps,max_jump_m,sinuosity,speed_std,dir_change_count,length_per_point,map_html
+1,1373124333620000591,point_jump,1,0.2661,364.93,364.58,5473.95,289.485,178.26,4,1821.63,task2_case_1_point_jump.html
+2,1401652998620000540,point_jump,1,0.2617,363.35,362.24,5450.31,52.021,168.98,3,1570.85,task2_case_2_point_jump.html
+3,1385185312620000334,high_speed,1,0.2153,244.85,236.44,3672.69,1.096,84.02,0,1608.26,task2_case_3_high_speed.html
+4,1395913470620000324,high_speed,1,0.2066,231.66,211.84,3474.89,1.061,94.08,1,1109.55,task2_case_4_high_speed.html
+5,1389605637620000387,detour,1,0.1856,83.73,12.18,1255.95,2918.78,15.05,84,77.3,task2_case_5_detour.html
+6,1385091372620000307,detour,1,0.1674,83.84,74.11,1257.63,7490.243,23.22,29,206.52,task2_case_6_detour.html
+7,1372929719620000018,end_offset,1,0.1981,228.19,194.81,3422.78,1.05,96.96,2,723.08,task2_case_7_end_offset.html
+8,1395650194620000272,end_offset,1,0.1657,213.35,153.18,3200.29,1.177,72.41,2,474.2,task2_case_8_end_offset.html

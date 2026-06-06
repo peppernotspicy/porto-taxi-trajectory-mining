@@ -1,0 +1,6 @@
+tag,trip_id,error_m,map_html
+best1,1403914380620000199,3.8,task3_case_best1.html
+best2,1400953567620000233,9.3,task3_case_best2.html
+median,1401649592620000625,699.0,task3_case_median.html
+worst1,1399807740620000101,22409.9,task3_case_worst1.html
+worst2,1403891301620000008,14657.0,task3_case_worst2.html
