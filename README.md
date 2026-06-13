@@ -2,9 +2,14 @@
 
 基于 Porto Taxi Trajectory 数据集的出租车轨迹数据挖掘项目。项目围绕真实 GPS 轨迹完成 4 个任务：相似轨迹检索、异常轨迹检测、目的地预测和行程时长预测，覆盖数据清洗、轨迹特征工程、无监督检测、监督学习预测、基线对比和地图可视化。
 
+## Tech Stack
+
+Python, pandas, NumPy, SciPy, scikit-learn, LightGBM, Matplotlib, Folium
+
 ## 项目亮点
 
-- 处理约 170 万条 Porto 出租车轨迹，解析 15 秒间隔采样的经纬度序列。
+- 面向约 170 万条 Porto 出租车轨迹设计实验流程，默认抽样 6-8 万条轨迹完成可复现实验。
+- 解析 15 秒间隔采样的经纬度序列，将原始轨迹转化为空间、时间和速度特征。
 - 设计统一预处理模块，提取轨迹长度、直线距离、平均速度、起终点、小时、星期等共享特征。
 - 使用 KD-Tree + Hausdorff 距离实现毫秒级相似轨迹检索。
 - 构造 4 类轨迹异常并对比 Isolation Forest、LOF、Z-score 规则方法。
@@ -36,6 +41,10 @@ data/train.csv
 | 异常轨迹检测 | `task2_anomaly.py` | 异常注入 + 7 个轨迹特征 + Isolation Forest/LOF/Z-score 对比 | Isolation Forest F1 = 0.833，AUROC = 0.979 |
 | 目的地预测 | `task3_destination.py` | 前缀轨迹特征 + LightGBM 预测终点偏移 | 相对 last-point 基线 MAE 提升 26.3% 到 34.8% |
 | 行程时长预测 | `task4_duration.py` | 随机前缀 + 15 个特征 + LightGBM 总时长回归 | MAE = 165.5 s，相对历史均值基线提升 45.7% |
+
+## 复现说明
+
+仓库保留了已生成的 `results/` 和 `figures/`，因此即使没有下载原始 1.7 GB 数据，也可以直接查看实验指标和可视化结果。若需要重新运行实验，请先下载 Kaggle 原始数据并放入 `data/train.csv`。
 
 ## 技术路线
 
@@ -106,6 +115,13 @@ python task3_destination.py --csv data/train.csv --n_sample 60000
 python task4_duration.py --csv data/train.csv --n_sample 60000
 ```
 
+运行后会更新：
+
+- `results/task*_summary.json`: 核心指标；
+- `results/*.csv`: 检索结果、案例日志和误差分箱；
+- `figures/*.png`: 指标图和误差分析图；
+- `figures/*.html`: Folium 交互式地图案例。
+
 运行基础验证：
 
 ```bash
@@ -133,7 +149,7 @@ porto_taxi/
 
 ## 简历描述
 
-Porto Taxi 轨迹数据挖掘项目：基于 170 万条 GPS 轨迹构建数据清洗、轨迹特征工程、相似检索、异常检测、目的地预测和时长预测 pipeline。使用 KD-Tree + Hausdorff 实现 5.13 ms 单查询相似轨迹检索；使用 Isolation Forest 检测注入异常，F1 达 0.833、AUROC 达 0.979；使用 LightGBM 预测目的地和行程时长，时长预测 MAE 165.5 秒，相对历史均值基线提升 45.7%。
+Porto Taxi 轨迹数据挖掘项目：基于 170 万条 GPS 轨迹设计数据清洗、轨迹特征工程、相似检索、异常检测、目的地预测和时长预测 pipeline。使用 KD-Tree + Hausdorff 实现 5.13 ms 单查询相似轨迹检索；使用 Isolation Forest 检测注入异常，F1 达 0.833、AUROC 达 0.979；使用 LightGBM 预测目的地和行程时长，时长预测 MAE 165.5 秒，相对历史均值基线提升 45.7%。
 
 ## 后续改进
 
